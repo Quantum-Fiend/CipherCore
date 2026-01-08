@@ -1,6 +1,6 @@
 <div align="center">
 
-![CypherCore Banner](C:/Users/tusha/.gemini/antigravity/brain/dcec1cb6-101d-4cad-bbad-04a4a9bf428e/cyphercore_github_banner_1767858004334.png)
+![CypherCore Banner](./docs/assets/banner.png)
 
 # 🌌 CypherCore
 ### The Next-Generation C# World of Warcraft Emulator
@@ -30,7 +30,7 @@
 
 ## 🏗️ System Architecture
 
-![Logic Node](C:/Users/tusha/.gemini/antigravity/brain/dcec1cb6-101d-4cad-bbad-04a4a9bf428e/cyphercore_logic_node_1767858026956.png)
+![Logic Node](./docs/assets/logic_node.png)
 
 CypherCore utilizes a decoupled, polyglot architecture to ensure maximum uptime and horizontal scalability.
 
@@ -95,7 +95,7 @@ CypherCore/
 
 ## 🔄 n8n Automation Workflow
 
-![Automation Flow](C:/Users/tusha/.gemini/antigravity/brain/dcec1cb6-101d-4cad-bbad-04a4a9bf428e/cyphercore_automation_flow_1767858047063.png)
+![Automation Flow](./docs/assets/automation_flow.png)
 
 We leverage **n8n** to automate critical administrative tasks, reducing manual overhead and improving server response times.
 
