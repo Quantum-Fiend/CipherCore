@@ -1,0 +1,30 @@
+# Build Stage
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# Copy solution and project files
+COPY CypherCore.sln ./
+COPY Source/Framework/Framework.csproj Source/Framework/
+COPY Source/BNetServer/BNetServer.csproj Source/BNetServer/
+COPY Source/WorldServer/WorldServer.csproj Source/WorldServer/
+
+# Restore dependencies
+RUN dotnet restore Source/WorldServer/WorldServer.csproj
+
+# Copy the rest of the source code
+COPY . .
+
+# Build and Publish
+WORKDIR /src/Source/WorldServer
+RUN dotnet publish -c Release -o /app/publish
+
+# Runtime Stage
+FROM mcr.microsoft.com/dotnet/runtime:8.0
+WORKDIR /app
+COPY --from=build /app/publish .
+
+# Expose ports
+EXPOSE 8085 3443
+
+# Entry point
+ENTRYPOINT ["dotnet", "WorldServer.dll"]

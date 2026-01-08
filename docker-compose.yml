@@ -1,0 +1,56 @@
+services:
+  mariadb:
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_USER: cyphercore
+      MYSQL_PASSWORD: cyphercore
+      MYSQL_DATABASE: auth
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  bnetserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.bnet
+    container_name: cyphercore-bnet
+    depends_on:
+      - mariadb
+    ports:
+      - "3724:3724" # Auth
+      - "1119:1119" # Battle.net
+      - "8081:8081" # REST API
+    volumes:
+      - ./Source/BNetServer/BNetServer.conf:/app/BNetServer.conf
+      - ./Logs/BNet:/app/Logs
+
+  worldserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.world
+    container_name: cyphercore-world
+    depends_on:
+      - mariadb
+      - bnetserver
+    ports:
+      - "8085:8085" # World Server
+      - "3443:3443" # Remote Access
+    volumes:
+      - ./Source/WorldServer/WorldServer.conf:/app/WorldServer.conf
+      - ./Data:/app/Data
+      - ./Logs/World:/app/Logs
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: cyphercore-dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - bnetserver
+
+volumes:
+  db_data:
